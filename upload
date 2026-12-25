@@ -1,0 +1,21 @@
+const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwkRB12AUjpl_nKdpzmWqbefO20lOt4ZEdBXg-e8XhrCVvi9n7NoIV_QFPgPyalXrU0/exec";
+
+// 1. Panggil ini saat user berhasil pesan tiket
+async function kirimTiketKeServer(payloadTiket) {
+  await fetch(SCRIPT_URL, {
+    method: "POST",
+    mode: "no-cors",
+    headers: { "Content-Type": "text/plain" },
+    body: JSON.stringify({ type: "tiket", ...payloadTiket })
+  });
+}
+
+// 2. Panggil ini saat user mengirim form Aduan & Saran
+async function kirimAduanKeServer(payloadAduan) {
+  await fetch(SCRIPT_URL, {
+    method: "POST",
+    mode: "no-cors",
+    headers: { "Content-Type": "text/plain" },
+    body: JSON.stringify({ type: "aduan", ...payloadAduan })
+  });
+}
